@@ -52,19 +52,6 @@ assignment_4              setup.sh          webots_ros2_msgs
 
 then everything is as it should and you can continue. Otherwise, you should wait or perhaps something went wrong. The important part here is that you see the four packages `assignment_1`, `assignment_2`, `assignment_3`, and `assignment_4`.
 
-# Make Webots use Shared Directory
-
-To enable ROS inside the VM to communicate with the natively running Webots simulator, we need to tell Webots where the shared directory is located. To do this, run:
-
-```sh
-# Create a Webots directory inside the shared directory
-multipass exec wasp -- sh -c "mkdir /home/ubuntu/shared/webots"
-# Export the directory mapping so Webots know about it
-multipass exec wasp -- sh -c "echo 'export WEBOTS_SHARED_FOLDER=<SHARED_DIR>:/home/ubuntu/shared/webots' >> ~/.bashrc"
-```
-
-using the same absolute path to the host shared directory `<SHARED_DIR>` as during the installation.
-
 # Restart the VM
 
 During the setup of the VM a lot of packages was installed. To ensure all of them work as expect it is recommended to restart the VM. You can do this by running the command:
