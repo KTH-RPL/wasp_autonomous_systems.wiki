@@ -78,20 +78,12 @@ If you instead see:
 exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
 ```
 
-then the VM/instance has not rebooted yet. You can run:
+then it is still rebooting, so you need to wait a little longer.
+
+You can check the status of the VM/instance by running:
 
 ```sh
 multipass info wasp
 ```
 
-to see when it has booted up. When booted run the status command again:
-
-```sh
-multipass exec wasp -- cloud-init status
-```
-
-and check that it says:
-
-```sh
-status: done
-```
+it will say `restarting` while rebooting.
