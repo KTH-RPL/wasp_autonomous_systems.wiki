@@ -24,7 +24,7 @@ This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well. As well as add or delete mounts.
 
-## On Windows
+## ⚠️ Hyper-V Error on Windows ⚠️
 
 If the above command failed with the output:
 
