@@ -6,7 +6,7 @@ We have prepared a [Cloud-init](https://cloud-init.io/) file that will install a
 
 ---
 
-**NOTE:** In the VM we have enabled SSH password authentication to make it easier for you to get started. It is not recommended to have password authentication enabled (especially without a root password). If you want to disable SSH password authentication you can change the cloud-init file and set `ssh_pwauth: false` and remove the whole `chpasswd` block. Then after having setup the VM you can add your SSH key (that you need to generate if you have none) by running the command:
+**NOTE (optional):** In the VM we have enabled SSH password authentication to make it easier for you to get started. It is not recommended to have password authentication enabled (especially without a root password). If you want to disable SSH password authentication you can change the cloud-init file and set `ssh_pwauth: false` and remove the whole `chpasswd` block. Then after having setup the VM you can add your SSH key (that you need to generate if you have none) by running the command:
 
 ```sh
 multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorized_keys"
