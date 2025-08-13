@@ -1,6 +1,6 @@
 Now that all the software is installed, we need to create and configure the VM. After this step you should be ready to do the assignments.
 
-# Create Ubuntu 24.04 VM with ROS 2 Jazzy and Course Packages (Using Multipass)
+# Create VM
 
 We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM/instance. To setup the VM/instance you first need to create a shared directory. This directory will be accessable from both the host (your OS) and the guest (the VM/instance). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
 
@@ -24,7 +24,7 @@ This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well. As well as add or delete mounts.
 
-# Verify the VM Setup is Completed
+# Verify VM Setup Completed
 
 You can check the state of the VM by running the command:
 
