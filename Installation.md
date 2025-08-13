@@ -1,8 +1,6 @@
-# Installation
-
 Next, we will go through how to install all the software you need for the course. At the bottom you will find videos where we go through the steps on Linux, Mac, and Windows. If you have any problems during the installation of any of the software or want to follow the official guide, we also include them at the bottom.
 
-## Ubuntu 22.04 and 24.04
+# Ubuntu 22.04 and 24.04
 
 Install Multipass:
 
@@ -24,7 +22,7 @@ curl -L -O https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-
 sudo apt install ./foxglove-studio-latest-linux-amd64.deb
 ```
 
-## Mac
+# Mac
 
 Install Multipass:
 
@@ -43,7 +41,7 @@ Install Foxglove:
 1. [Download Foxglove](https://get.foxglove.dev/desktop/latest/foxglove-latest-mac-universal.dmg).
 2. Double click to install.
 
-## Windows 10 and 11
+# Windows 10 and 11
 
 Install Multipass:
 
@@ -61,7 +59,7 @@ Install Foxglove:
 1. [Download Foxglove](https://get.foxglove.dev/desktop/latest/foxglove-latest-win.exe).
 2. Double click to install.
 
-## Official Instructions
+# Official Instructions
 
 [Installation instructions for Multipass](https://documentation.ubuntu.com/multipass/en/latest/how-to-guides/install-multipass/).
 
