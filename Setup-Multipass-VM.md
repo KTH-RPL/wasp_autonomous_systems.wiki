@@ -1,5 +1,13 @@
 Now that all the software is installed, we need to create and configure the VM. After this step you should be ready to do the assignments.
 
+# Enabled Multipass Mount Command
+
+We will need to mount a host directory from the VM that will be used for transfering files between the host and the VM. Make sure that the Multipass `mount` command is enabled (on Linux and macOS is should be enabled by default but on Windows it is disabled by default).
+
+```sh
+multipass set local.privileged-mounts=Yes
+```
+
 # Create VM
 
 We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM. To setup the VM you first need to create a shared directory. This directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
