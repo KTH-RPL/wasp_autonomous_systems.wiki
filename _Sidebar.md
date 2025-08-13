@@ -4,7 +4,7 @@
   * [Check if Virtualization is Enabled](Virtualization#check-if-virtualization-is-enabled)
   * [Enable Virtualization](Virtualization#enable-virtualization)
 * [Installation](Installation)
-  * [Ubuntu](Installation#ubuntu-22.04-and-24.04)
+  * [Ubuntu](Installation#ubuntu-2204-and-2404)
   * [Mac](Installation#mac)
   * [Windows](Installation#windows-10-and-11)
   * [Official Instructions](Installation#official-instructions)
