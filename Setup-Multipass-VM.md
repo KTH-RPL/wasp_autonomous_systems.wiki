@@ -86,4 +86,4 @@ You can check the status of the VM/instance by running:
 multipass info wasp
 ```
 
-it will say `restarting` while rebooting.
+it will say `Restarting` while rebooting.
