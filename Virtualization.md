@@ -34,7 +34,7 @@ grep --color -E "vmx|svm" /proc/cpuinfo
 
 if you see output then virtualization should be enabled.
 
-## Mac
+## macOS
 
 Depending on if you have an Intel-based or Apple-based Mac:
 
