@@ -68,7 +68,7 @@ Virtualization Enabled In Firmware: Yes
 
 then it should be enabled.
 
-# How to Enable Virtualization
+# Enable Virtualization
 
 If virtualization is not enabled on your computer, please follow the instructions below for your OS to enable it. You may need to ask IT support at your school to allow you to enable it.
 
