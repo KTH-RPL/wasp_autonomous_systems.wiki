@@ -24,6 +24,17 @@ This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well. As well as add or delete mounts.
 
+## On Windows
+
+If the above command failed with the output:
+
+```sh
+launch failed: The Hyper-V Windows feature is disabled. Please enable by using the following command in an Administrator Powershell and reboot:
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+```
+
+Do as told and retry.
+
 # Verify VM Setup Completed
 
 You can check the state of the VM by running the command:
