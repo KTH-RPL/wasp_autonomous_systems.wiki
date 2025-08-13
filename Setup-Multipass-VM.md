@@ -1,16 +1,8 @@
 Now that all the software is installed, we need to create and configure the VM. After this step you should be ready to do the assignments.
 
-# Enabled Multipass Mount Command
-
-We will need to mount a host directory from the VM that will be used for transfering files between the host and the VM. Make sure that the Multipass `mount` command is enabled (on Linux and macOS is should be enabled by default but on Windows it is disabled by default).
-
-```sh
-multipass set local.privileged-mounts=Yes
-```
-
 # Create VM
 
-We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM. To setup the VM you first need to create a shared directory. This directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
+We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM.
 
 ---
 
@@ -22,15 +14,15 @@ multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorize
 
 ---
 
-So fist step, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to setup the VM and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
+To create the VM run the command:
 
 ```sh
-multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml -v --mount "<SHARED_DIR>":"/home/ubuntu/shared"
+multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml -v
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file, with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output), and mount the host directory `<SHARED_DIR>` (make sure the directory already exists) to the guest (VM) directory `/home/ubuntu/shared`. You can of course change these values. We recommend at least 10 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file, and with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output). You can of course change these values. We recommend at least 10 GB of disk.
 
-It is possible to change number of CPU(s), memory, and disk afterwards as well. As well as add or delete mounts.
+It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
 ## ⚠️ Hyper-V Error on Windows ⚠️
 
@@ -43,6 +35,23 @@ Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
 ```
 
 Do as told and then retry above command after the reboot ([see more here from Microsoft's guide on how to enable Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows)).
+
+# Create and Mount Shared Directory
+
+For some of the communication between the host (your OS) and the guest (the VM) a shared directory is needed. The shared directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
+
+To do this, you first need to enable the Multipass `mount` command (on Linux and macOS it is enabled by default and on Windows it is disabled by default).
+
+```sh
+multipass set local.privileged-mounts=Yes
+```
+
+Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
+
+```sh
+multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
+
+make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
 
 # Verify VM Setup Completed
 
