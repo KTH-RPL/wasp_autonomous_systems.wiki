@@ -2,7 +2,7 @@ Now that all the software is installed, we need to create and configure the VM. 
 
 # Create VM
 
-We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM/instance. To setup the VM/instance you first need to create a shared directory. This directory will be accessable from both the host (your OS) and the guest (the VM/instance). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
+We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM. To setup the VM you first need to create a shared directory. This directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
 
 ---
 
@@ -20,7 +20,7 @@ So fist step, create a directory somewhere on your computer that will be the sha
 multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml -v --mount <SHARED_DIR>:/home/ubuntu/shared
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file, with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output), and mount the host directory `<SHARED_DIR>` (make sure the directory already exists) to the guest (VM/instance) directory `/home/ubuntu/shared`. You can of course change these values. We recommend at least 10 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file, with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output), and mount the host directory `<SHARED_DIR>` (make sure the directory already exists) to the guest (VM) directory `/home/ubuntu/shared`. You can of course change these values. We recommend at least 10 GB of disk.
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well. As well as add or delete mounts.
 
@@ -80,7 +80,7 @@ exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
 
 then it is still rebooting, so you need to wait a little longer.
 
-You can check the status of the VM/instance by running:
+You can check the status of the VM by running:
 
 ```sh
 multipass info wasp
