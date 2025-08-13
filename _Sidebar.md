@@ -13,4 +13,4 @@
   * [Verify VM Setup Completed](Setup-Multipass-VM#verify-vm-setup-completed)
   * [Restart the VM](Setup-Multipass-VM#restart-the-VM)
 * [Assignments](Assignments)
-* [Videos](Videos]
+* [Videos](Videos)
