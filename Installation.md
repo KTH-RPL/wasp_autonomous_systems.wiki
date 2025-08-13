@@ -46,7 +46,7 @@ Install Foxglove:
 Install Multipass:
 
 1. [Download the Multipass installer](https://canonical.com/multipass/download/windows).
-2. Run the downloaded installer and follow the guided procedure.
+2. Run the downloaded installer and follow the guided procedure (we recommend you to select `Microsoft Hyper-V` as Hypervisor for best performance).
 
 Install Webots **R2025a**:
 
