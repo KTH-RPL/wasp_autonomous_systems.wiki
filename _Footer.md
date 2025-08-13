@@ -1,1 +1,1 @@
-[WASP Autonomous Systems](https://canvas.kth.se/courses/55387)
+[WASP Autonomous Systems Course](https://canvas.kth.se/courses/55387)
