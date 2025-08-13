@@ -50,6 +50,7 @@ Once `mount` is enabled, create a directory somewhere on your computer that will
 
 ```sh
 multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
+```
 
 make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
 
