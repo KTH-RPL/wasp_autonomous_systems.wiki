@@ -50,9 +50,12 @@ Install Multipass:
 
 Install Webots **R2025a**:
 
-1. Download [webots_R2025a_setup.exe](https://github.com/cyberbotics/webots/releases/download/R2025a/webots-R2025a_setup.exe).
-2. Double click on the file.
-3. Follow the installation instructions.
+```sh
+curl -L -O https://github.com/cyberbotics/webots/releases/download/R2025a/webots-R2025a_setup.exe
+start webots-R2025a_setup.exe
+```
+
+Follow the installation instructions.
 
 Install Foxglove:
 
