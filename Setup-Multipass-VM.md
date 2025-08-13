@@ -34,7 +34,7 @@ command in an Administrator Powershell and reboot:
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
 ```
 
-Do as told and then retry above command ([see more here from Microsoft's guide on how to enable Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows)).
+Do as told and then retry above command after the reboot ([see more here from Microsoft's guide on how to enable Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows)).
 
 # Verify VM Setup Completed
 
