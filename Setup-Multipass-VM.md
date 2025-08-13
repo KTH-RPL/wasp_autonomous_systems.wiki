@@ -72,7 +72,7 @@ If everything is as it should, you should see the output:
 status: done
 ```
 
-If you instead see
+If you instead see:
 
 ```sh
 exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
