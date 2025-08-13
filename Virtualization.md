@@ -4,30 +4,7 @@ As we will use a VM, you need to enable virtualization. It is usually done in yo
 
 You can check if virtualization is enabled following the instructions below for your operating system.
 
-## Ubuntu
-
----
-
-For Ubuntu specifically, you can install `cpu-checker`. Otherwise, you can follow the instructions for `Linux` below.
-
-Run the command:
-
-```sh
-sudo apt install cpu-checker -y
-kvm-ok
-```
-
-If you see the output:
-
-```sh
-KVM acceleration can be used
-```
-
-then virtualization should be enabled.
-
 ## Linux
-
----
 
 Run the command:
 
@@ -57,15 +34,15 @@ grep --color -E "vmx|svm" /proc/cpuinfo
 
 if you see output then virtualization should be enabled.
 
-## Apple silicon Mac
+## Mac
 
----
+Depending on if you have an Intel-based or Apple-based Mac:
+
+### Apple silicon
 
 Should be enabled.
 
-#### Intel Mac
-
----
+### Intel
 
 Run the command:
 
@@ -76,8 +53,6 @@ sysctl -a | grep -o VMX
 If you see `VMX` in the output then it should be enabled.
 
 ## Windows
-
----
 
 Run the command:
 
@@ -100,8 +75,6 @@ If virtualization is not enabled on your computer, please follow the instruction
 **NOTE:** Enable AMD IOMMU or Intel VT-d, if the options are available. AMD IOMMU and Intel VT-d are used for PCI device assignment. 
 
 ## Linux
-
----
 
 It differs depending on your computer. Below we link to some of the most popular brands instructions.
 
@@ -140,12 +113,8 @@ If your PC manufacturer is not listed, you will need to find the instructions on
 
 ## macOS
 
----
-
 Could only find information saying it should be enabled. Please let us know if this was not the case for you so we can update this.
 
 ## Windows
-
----
 
 Please see [Microsoft's instructions](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1).
