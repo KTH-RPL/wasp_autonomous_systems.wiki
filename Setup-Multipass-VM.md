@@ -60,13 +60,37 @@ During the setup of the VM a lot of packages was installed. To ensure all of the
 multipass exec wasp -- sudo reboot
 ```
 
-When it has booted up again, you can run:
+When it has booted up again (should only take 10-20 seconds), you can run:
 
 ```sh
 multipass exec wasp -- cloud-init status
 ```
 
 If everything is as it should, you should see the output:
+
+```sh
+status: done
+```
+
+If you instead see
+
+```sh
+exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
+```
+
+then the VM/instance has not rebooted yet. You can run:
+
+```sh
+multipass info wasp
+```
+
+to see when it has booted up. When booted run the status command again:
+
+```sh
+multipass exec wasp -- cloud-init status
+```
+
+and check that it says:
 
 ```sh
 status: done
