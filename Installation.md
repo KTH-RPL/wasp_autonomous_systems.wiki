@@ -66,17 +66,3 @@ Install Foxglove:
 [Installation instructions for Webots](https://cyberbotics.com/doc/guide/installing-webots).
 
 [Installation instructions for Foxglove](https://foxglove.dev/download).
-
-# Videos
-
-## Linux
-
-TODO: Video showing the steps using Ubuntu 24.04.
-
-## Mac
-
-TODO: Video showing the steps using macOS 15.
-
-## Windows
-
-TODO: Video showing the steps using Windows 11.
