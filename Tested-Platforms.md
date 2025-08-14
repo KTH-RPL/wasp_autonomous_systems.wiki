@@ -1,6 +1,8 @@
+## Tested Platforms
+
 We have tested the instructions and verified acceptable performance on the following platforms:
 
-| Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU |``
+| Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU |
 | -------- | -------- | ------- | ------- | ------- | ------- |
 | Desktop | Ubuntu 24.04 | x86-64 | Intel Core i7-8700K | 64 GB | Nvidia Titan X |
 | Laptop | macOS 15 | AArch64 | Apple M3 | 16 GB | Apple M3 |
