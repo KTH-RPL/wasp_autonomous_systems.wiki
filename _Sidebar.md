@@ -12,5 +12,6 @@
   * [Create VM](Setup-Multipass-VM#create-VM)
   * [Verify VM Setup Completed](Setup-Multipass-VM#verify-vm-setup-completed)
   * [Restart the VM](Setup-Multipass-VM#restart-the-VM)
+* [Platforms Tested](Platforms-Tested)
 * [Assignments](Assignments)
 * [Videos](Videos)
