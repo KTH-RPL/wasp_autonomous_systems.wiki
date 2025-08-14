@@ -46,6 +46,8 @@ To do this, you first need to enable the Multipass `mount` command (on Linux and
 multipass set local.privileged-mounts=Yes
 ```
 
+Please read and be aware of the [security considerations of mounts](https://documentation.ubuntu.com/multipass/en/latest/explanation/mount/).
+
 Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
 
 ```sh
