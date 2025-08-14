@@ -6,7 +6,7 @@ We have prepared a [Cloud-init](https://cloud-init.io/) file that will install a
 
 ---
 
-**NOTE (optional):** In the VM we have enabled SSH password authentication to make it easier for you to get started. It is not recommended to have password authentication enabled (especially without a root password). If you want to disable SSH password authentication you can change the cloud-init file and set `ssh_pwauth: false` and remove the whole `chpasswd` block. Then after having setup the VM you can add your SSH key (that you need to generate if you have none) by running the command:
+**NOTE (optional):** In the VM we have enabled SSH password authentication to make it easier for you to get started. It is not recommended to have password authentication enabled (especially without a root password). If you want to disable SSH password authentication you can change from the [wasp.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp.yaml) Cloud-init file to the [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) file. Then after having setup the VM you can add your SSH key (that you need to generate if you have none) by running the command:
 
 ```sh
 multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorized_keys"
@@ -20,7 +20,7 @@ To create the VM run the command:
 multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml -v
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file, and with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output). You can of course change these values. We recommend at least 10 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file, and with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output). You can of course change these values. We recommend at least 10 GB of disk.
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
