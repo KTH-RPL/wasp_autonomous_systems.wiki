@@ -4,4 +4,4 @@ In this course, we will be using [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/ind
 
 Firstly, make sure your [system is supported](Supported-Systems) and [enable virtualization](Virtualization). Secondly, [install the required software](Installation) and [setup the Multipass VM](Setup-Multipass-VM). Finally, complete the [assignments](Assignments).
 
-Complementary to the written instructions, there are also [videos](Videos) demonstrating the setup process.
+Complementary to the written instructions, there are also [videos](Videos) demonstrating the setup process. We have also included a [table of tested platforms](Platforms-Tested).
