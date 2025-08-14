@@ -54,19 +54,35 @@ If you see `VMX` in the output then it should be enabled.
 
 ## Windows
 
-Run the command:
+On Windows you need to check if both virtualization is enabled and if Hyper-V is running. To check if virtualization is enabled, run the command:
 
 ```sh
 systeminfo | findstr /i "virtualization"
 ```
 
-If you see output such as
+If you see output such as:
 
 ```sh
 Virtualization Enabled In Firmware: Yes
 ```
 
 then it should be enabled.
+
+To check if Hyper-V is running, run the command:
+
+```sh
+Get-Service vmcompute
+```
+
+If you see output such as:
+
+```
+Status   Name               DisplayName
+------   ----               -----------
+Running  vmcompute          Hyper-V Host Compute Service
+```
+
+then Hyper-V is running. Otherwise, you need to enable it (see below for instructions).
 
 # Enable Virtualization
 
