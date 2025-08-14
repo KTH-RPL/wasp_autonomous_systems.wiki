@@ -1,5 +1,3 @@
-## Tested Platforms
-
 We have tested the instructions and verified acceptable performance on the following platforms:
 
 | Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU |
