@@ -36,26 +36,6 @@ Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
 
 Do as told and then retry above command after the reboot ([see more here from Microsoft's guide on how to enable Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows)).
 
-# Create and Mount Shared Directory
-
-For some of the communication between the host (your OS) and the guest (the VM) a shared directory is needed. The shared directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
-
-To do this, you first need to enable the Multipass `mount` command (on Linux and macOS it is enabled by default and on Windows it is disabled by default).
-
-```sh
-multipass set local.privileged-mounts=Yes
-```
-
-Please read and be aware of the [security considerations of mounts](https://documentation.ubuntu.com/multipass/en/latest/explanation/mount/).
-
-Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
-
-```sh
-multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
-```
-
-make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
-
 # Verify VM Setup Completed
 
 You can check the state of the VM by running the command:
@@ -119,3 +99,23 @@ multipass info wasp
 ```
 
 it will say `Restarting` while rebooting.
+
+# Create and Mount Shared Directory
+
+For some of the communication between the host (your OS) and the guest (the VM) a shared directory is needed. The shared directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
+
+To do this, you first need to enable the Multipass `mount` command (on Linux and macOS it is enabled by default and on Windows it is disabled by default).
+
+```sh
+multipass set local.privileged-mounts=Yes
+```
+
+Please read and be aware of the [security considerations of mounts](https://documentation.ubuntu.com/multipass/en/latest/explanation/mount/).
+
+Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
+
+```sh
+multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
+```
+
+make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
