@@ -17,12 +17,27 @@ multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorize
 To create the VM run the command:
 
 ```sh
-multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml -v
+multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/wasp.yaml
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file, and with more verbose output (can increase the output by changing `-v` to `-vv`, `-vvv`, and `-vvvv` for more verbose output, or remove for minimum output). You can of course change these values. We recommend at least 10 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), and using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file. You can of course change these values. We recommend at least 10 GB of disk.
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well.
+
+## ⚠️ Timeout Error ⚠️
+
+If you get a launch failed message as:
+
+```
+launch failed: The following errors occurred:
+timed out waiting for initialization to complete
+```
+
+you do not have to worry. This is caused by a shortcoming of how Multipass and Cloud-init can interact. The setup is still ongoing, and you can run the Cloud-init command to wait for it to finish:
+
+```sh
+multipass exec wasp -- cloud-init status --wait
+```
 
 ## ⚠️ Hyper-V Error on Windows ⚠️
 
@@ -38,13 +53,13 @@ Do as told and then retry above command after the reboot ([see more here from Mi
 
 # Verify VM Setup Completed
 
-You can check the state of the VM by running the command:
+Check that Cloud-init has finished by running the command:
 
 ```sh
-multipass info wasp
+multipass exec wasp -- cloud-init status --wait
 ```
 
-You can check to make sure all ROS packages (last step of the setup) have been built and installed by running the command:
+If you see `status: done` at the end, then everything is good. Next, you should check that all ROS packages (last step of the setup) have been built and installed by running the command:
 
 ```sh
 multipass exec -d ros2_ws/install wasp -- ls
