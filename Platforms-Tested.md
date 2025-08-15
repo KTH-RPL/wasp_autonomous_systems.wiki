@@ -1,6 +1,6 @@
 We have tested the instructions and verified acceptable performance on the following platforms:
 
-| Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU | Time to setup VM
+| Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU | VM&nbsp;Setup |
 | -------- | -------- | ------- | ------- | ------- | ------- | ------- |
 | Desktop | Ubuntu 24.04 | x86-64 | Intel Core i7-8700K | 64 GB | Nvidia Titan X | X s |
 | Laptop | macOS 15 | AArch64 | Apple M3 | 16 GB | Apple M3 | 335 s |
