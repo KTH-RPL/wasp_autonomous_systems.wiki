@@ -2,7 +2,7 @@ We have tested the instructions and verified acceptable performance on the follo
 
 | Type | OS | Arch | CPU | RAM&nbsp;&nbsp; | GPU | VM&nbsp;Setup |
 | -------- | -------- | ------- | ------- | ------- | ------- | ------- |
-| Desktop | Ubuntu 24.04 | x86-64 | Intel Core i7-8700K | 64 GB | Nvidia Titan X | X s |
+| Desktop | Ubuntu 24.04 | x86-64 | Intel Core i7-8700K | 64 GB | Nvidia Titan X | 325 s |
 | Laptop | macOS 15 | AArch64 | Apple M3 | 16 GB | Apple M3 | 335 s |
 | Desktop | Ubuntu 24.04 | x86-64 | AMD Ryzen 5 3600X | 32 GB | Nvidia GeForce GTX 1660 Super | X s |
 | Laptop | Windows 10 | x86-64 | Intel Core i7-8550U | 16 GB | Nvidia GeForce MX150 | 476 s |
