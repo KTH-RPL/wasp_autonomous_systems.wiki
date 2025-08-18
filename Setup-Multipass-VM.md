@@ -17,10 +17,10 @@ multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorize
 To create the VM run the command:
 
 ```sh
-multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 10G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/wasp.yaml
+multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 12G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/wasp.yaml
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 10 GB of disk, maximum initialization time of 30 minutes (1800 seconds), and using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file. You can of course change these values. We recommend at least 10 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 12 GB of disk, maximum initialization time of 30 minutes (1800 seconds), and using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file. You can of course change these values. We recommend at least 12 GB of disk.
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
