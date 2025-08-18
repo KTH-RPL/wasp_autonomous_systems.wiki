@@ -141,7 +141,7 @@ make sure to keep the quotes (i.e., the '"' characters), as otherwise you will h
 
 # Extract Rosbags to Shared Directory
 
-During the setup of the VM, the rosbags were downloaded in the background. To be able to use them in the assignments, you need to extract them. We have supplied a script that will extract the files and verify them using checksums. To run it:
+During the setup of the VM, the rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them. We have supplied a script that will extract the files and verify them using checksums. To run it:
 
 ```sh
 multipass exec wasp -- /home/ubuntu/extract_rosbags.bash
