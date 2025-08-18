@@ -68,17 +68,17 @@ multipass exec wasp -- cat setup.log
 if the output is:
 
 ```
-Created ~/.config directory:          PASS ✅
-Cloning course repository:            PASS ✅
-Created Python virtual environment:   PASS ✅
-Activated Python virtual environment: PASS ✅
-Installed PIP packages:               PASS ✅
-Downloaded and exported YOLO models:  PASS ✅
-Built ROS workspace:                  PASS ✅
-Installed course Assignment 1:        PASS ✅
-Installed course Assignment 2:        PASS ✅
-Installed course Assignment 3:        PASS ✅
-Installed course Assignment 4:        PASS ✅
+Created ~/.config directory:          PASS ✅ [0 s]
+Cloning course repository:            PASS ✅ [20 s]
+Created Python virtual environment:   PASS ✅ [2 s]
+Activated Python virtual environment: PASS ✅ [0 s]
+Installed PIP packages:               PASS ✅ [65 s]
+Downloaded and exported YOLO models:  PASS ✅ [38 s]
+Built ROS workspace:                  PASS ✅ [103 s]
+Installed course Assignment 1:        PASS ✅ [0 s]
+Installed course Assignment 2:        PASS ✅ [0 s]
+Installed course Assignment 3:        PASS ✅ [0 s]
+Installed course Assignment 4:        PASS ✅ [0 s]
 ```
 
 i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish. If you see `FAIL ❌`, then something has gone wrong.
