@@ -163,3 +163,5 @@ Verifying checksums
 ```
 
 The last line should hence read `✅ Completed extraction of rosbags! ✅`.
+
+If you look in your shared directory you should now find a directory named `rosbags` with two directories inside, `kitti` and `real_robot`.
