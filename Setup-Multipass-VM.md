@@ -138,3 +138,28 @@ multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
 ```
 
 make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
+
+# Extract Rosbags to Shared Directory
+
+During the setup of the VM, the rosbags were downloaded in the background. To be able to use them in the assignments, you need to extract them. This can be done using the command:
+
+```sh
+multipass exec wasp -- /home/ubuntu/extract_rosbags.bash
+```
+
+Make sure the output looks similar to:
+
+```
+Extracting rosbags
+1.69GiB 0:00:38 [44.9MiB/s] [================================>] 100%            
+Verifying checksums
+/home/ubuntu/shared/rosbags/kitti/metadata.yaml: OK
+/home/ubuntu/shared/rosbags/kitti/kitti.mcap: OK
+/home/ubuntu/shared/rosbags/kitti/reliability_override.yaml: OK
+/home/ubuntu/shared/rosbags/real_robot/metadata.yaml: OK
+/home/ubuntu/shared/rosbags/real_robot/real_robot.mcap: OK
+/home/ubuntu/shared/rosbags/real_robot/reliability_override.yaml: OK
+✅ Completed extraction of rosbags! ✅
+```
+
+The last line should hence read `✅ Completed extraction of rosbags! ✅`.
