@@ -59,25 +59,29 @@ Check that Cloud-init has finished by running the command:
 multipass exec wasp -- cloud-init status --wait
 ```
 
-If you see `status: done` at the end, then everything is good. Next, you should check that all ROS packages (last step of the setup) have been built and installed by running the command:
+If you see `status: done` at the end, then everything is good. Next, you should check that everything has been built and installed by running the command:
 
 ```sh
-multipass exec -d ros2_ws/install wasp -- ls
+multipass exec wasp -- cat setup.log
 ```
 
 if the output is:
 
-```sh
-COLCON_IGNORE             local_setup.bash  setup.zsh
-_local_setup_util_ps1.py  local_setup.ps1   wasp_autonomous_systems
-_local_setup_util_sh.py   local_setup.sh    wasp_autonomous_systems_interfaces
-assignment_1              local_setup.zsh   webots_ros2_control
-assignment_2              setup.bash        webots_ros2_driver
-assignment_3              setup.ps1         webots_ros2_importer
-assignment_4              setup.sh          webots_ros2_msgs
+```
+Created ~/.config directory:          PASS ✅
+Cloning course repository:            PASS ✅
+Created Python virtual environment:   PASS ✅
+Activated Python virtual environment: PASS ✅
+Installed PIP packages:               PASS ✅
+Downloaded and exported YOLO models:  PASS ✅
+Built ROS workspace:                  PASS ✅
+Installed course Assignment 1:        PASS ✅
+Installed course Assignment 2:        PASS ✅
+Installed course Assignment 3:        PASS ✅
+Installed course Assignment 4:        PASS ✅
 ```
 
-then everything is as it should and you can continue. Otherwise, you should wait or perhaps something went wrong. The important part here is that you see the four packages `assignment_1`, `assignment_2`, `assignment_3`, and `assignment_4`.
+i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish. If you see `FAIL ❌`, then something has gone wrong.
 
 # Restart the VM
 
