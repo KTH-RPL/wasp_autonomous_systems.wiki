@@ -172,7 +172,7 @@ To set a password, run:
 multipass exec wasp sudo passwd ubuntu
 ```
 
-and enter your wanted password.
+and enter your desired password.
 
 ### Test SSH
 
