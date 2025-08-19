@@ -190,7 +190,7 @@ multipass info wasp
 
 ## SSH Key
 
-Generate your SSH public key and add it to the VM by running:
+Generate your SSH public key (you need to find this information for your OS on your own, I can recommend looking at the [Github instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)) and add it to the VM by running:
 
 ```sh
 multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorized_keys"
