@@ -14,6 +14,7 @@
   * [Restart the VM](Setup-Multipass-VM#restart-the-VM)
   * [Create and Mount Shared Directory](Setup-Multipass-VM#create-and-mount-shared-directory)
   * [Extract Rosbags to Shared Directory](Setup-Multipass-VM#extract-rosbags-to-shared-directory)
+  * [Enable SSH](Setup-Multipass-VM#enable-ssh)
 * [Assignments](Assignments)
 * [Videos](Videos)
 * [Platforms Tested](Platforms-Tested)
