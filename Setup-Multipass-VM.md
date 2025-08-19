@@ -148,7 +148,6 @@ Verifying checksums
 ./kitti/metadata.yaml: OK
 ./kitti/reliability_override.yaml: OK
 ✅ Successfully extracted the rosbags! ✅
-
 ```
 
 The last line should hence read `✅ Completed extraction of rosbags! ✅`.
