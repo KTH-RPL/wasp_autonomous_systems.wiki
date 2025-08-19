@@ -2,25 +2,13 @@ Now that all the software is installed, we need to create and configure the VM. 
 
 # Create VM
 
-We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM.
-
----
-
-**💡 NOTE (optional):** In the VM we have enabled SSH password authentication to make it easier for you to get started. It is not recommended to have password authentication enabled (especially without a root password). If you want to disable SSH password authentication you can change from the [wasp.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp.yaml) Cloud-init file to the [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) file. Then after having setup the VM you can add your SSH key (that you need to generate if you have none) by running the command:
-
-```sh
-multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorized_keys"
-```
-
----
-
-To create the VM run the command:
+We have prepared a [Cloud-init](https://cloud-init.io/) file that will install and setup everything you need inside the VM. To create the VM run the command:
 
 ```sh
 multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 12G --timeout 1800 --cloud-init https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/wasp.yaml
 ```
 
-This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 12 GB of disk, maximum initialization time of 30 minutes (1800 seconds), and using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) (or [wasp_no_ssh_pwauth.yaml](https://github.com/KTH-RPL/wasp_autonomous_systems/blob/ht25/wasp_no_ssh_pwauth.yaml) if you changed to the one without SSH password authentication) file. You can of course change these values. We recommend at least 12 GB of disk.
+This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB of memory, 12 GB of disk, maximum initialization time of 30 minutes (1800 seconds), and using the Cloud-init [wasp.yaml](https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/refs/heads/ht25/wasp.yaml) file. You can of course change these values. We recommend at least 12 GB of disk.
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
@@ -165,3 +153,61 @@ Verifying checksums
 The last line should hence read `✅ Completed extraction of rosbags! ✅`.
 
 If you look in your shared directory you should now find a directory named `rosbags` with two directories inside, `kitti` and `real_robot`.
+
+# Enable SSH
+
+You will (most likely) need SSH access to the VM in order to write the code for the assignments. You have two options for how to enable SSH access. One is to allow for _SSH password authentication_; this means you will be able to use a password to SSH, making it very easy and beginner friendly. The other options is to generate an SSH key and add it 
+
+## SSH Password Authentication (easy / beginner friendly)  
+
+Enabling _SSH password authentication_ inside the VM means you will be able to SSH to it using a password. This makes it easy and convenient; however, it is not as secure as using an SSH key as explained below. To enable SSH password authentication run:
+
+```sh
+multipass exec wasp -- sh -c "sudo find /etc/ssh/sshd_config* -type f -exec sed -i -E 's/^PasswordAuthentication(\s+)no/PasswordAuthentication\1yes/g' {} \; && sudo systemctl restart ssh.service"
+```
+
+To set a password, run:
+
+```sh
+multipass exec wasp sudo passwd ubuntu
+```
+
+and enter your wanted password.
+
+### Test SSH
+
+Now test that you can SSH into the VM using the password.
+
+```sh
+ssh ubuntu@<VM_IP>
+```
+
+when prompted enter the password. Change `<VM_IP>` to the IP of the VM, you can find it using:
+
+```sh
+multipass info wasp
+```
+
+## SSH Key
+
+Generate your SSH public key and add it to the VM by running:
+
+```sh
+multipass exec wasp -- bash -c "echo `cat <KEY_ON_HOST>.pub` >> ~/.ssh/authorized_keys"
+```
+
+remember to replace `<KEY_ON_HOST>.pub` with your key.
+
+### Test SSH
+
+Now test that you can SSH into the VM using the SSH key.
+
+```sh
+ssh ubuntu@<VM_IP>
+```
+
+you should **not** be prompted to enter a password. Change `<VM_IP>` to the IP of the VM, you can find it using:
+
+```sh
+multipass info wasp
+```
