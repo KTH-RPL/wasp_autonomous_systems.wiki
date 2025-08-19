@@ -160,7 +160,7 @@ You will (most likely) need SSH access to the VM in order to write the code for 
 
 ## Option 1: SSH Password Authentication (easy / beginner friendly)  
 
-Enabling _SSH password authentication_ inside the VM means you will be able to SSH to it using a password. This makes it easy and convenient; however, it is not as secure as using an SSH key as explained below. To enable SSH password authentication run:
+Enabling _SSH password authentication_ inside the VM means you will be able to SSH to it using a password. This makes it easy and convenient; however, it is not as secure as using an SSH key (option 2). To enable SSH password authentication run:
 
 ```sh
 multipass exec wasp -- sh -c "sudo find /etc/ssh/sshd_config* -type f -exec sed -i -E 's/^PasswordAuthentication(\s+)no/PasswordAuthentication\1yes/g' {} \; && sudo systemctl restart ssh.service"
