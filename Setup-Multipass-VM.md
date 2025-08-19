@@ -156,9 +156,9 @@ If you look in your shared directory you should now find a directory named `rosb
 
 # Enable SSH
 
-You will (most likely) need SSH access to the VM in order to write the code for the assignments. You have two options for how to enable SSH access. One is to allow for _SSH password authentication_; this means you will be able to use a password to SSH, making it very easy and beginner friendly. The other options is to generate an SSH key and add it 
+You will (most likely) need SSH access to the VM in order to write the code for the assignments. You have two options for how to enable SSH access.
 
-## SSH Password Authentication (easy / beginner friendly)  
+## Option 1: SSH Password Authentication (easy / beginner friendly)  
 
 Enabling _SSH password authentication_ inside the VM means you will be able to SSH to it using a password. This makes it easy and convenient; however, it is not as secure as using an SSH key as explained below. To enable SSH password authentication run:
 
@@ -188,7 +188,7 @@ when prompted enter the password. Change `<VM_IP>` to the IP of the VM, you can 
 multipass info wasp
 ```
 
-## SSH Key
+## Option 2: SSH Key
 
 Generate your SSH public key (you need to find this information for your OS on your own, I can recommend looking at the [Github instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)) and add it to the VM by running:
 
