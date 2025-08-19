@@ -139,15 +139,16 @@ The output should be something like:
 
 ```
 Extracting rosbags
-1.69GiB 0:00:38 [44.9MiB/s] [================================>] 100%            
+1.62GiB 0:00:37 [43.9MiB/s] [=======================>] 100%            
 Verifying checksums
-/home/ubuntu/shared/rosbags/kitti/metadata.yaml: OK
-/home/ubuntu/shared/rosbags/kitti/kitti.mcap: OK
-/home/ubuntu/shared/rosbags/kitti/reliability_override.yaml: OK
-/home/ubuntu/shared/rosbags/real_robot/metadata.yaml: OK
-/home/ubuntu/shared/rosbags/real_robot/real_robot.mcap: OK
-/home/ubuntu/shared/rosbags/real_robot/reliability_override.yaml: OK
-✅ Completed extraction of rosbags! ✅
+./real_robot/metadata.yaml: OK
+./real_robot/reliability_override.yaml: OK
+./real_robot/real_robot_0.mcap: OK
+./kitti/kitti_0.mcap: OK
+./kitti/metadata.yaml: OK
+./kitti/reliability_override.yaml: OK
+✅ Successfully extracted the rosbags! ✅
+
 ```
 
 The last line should hence read `✅ Completed extraction of rosbags! ✅`.
