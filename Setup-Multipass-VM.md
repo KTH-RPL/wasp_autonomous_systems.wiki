@@ -267,13 +267,16 @@ If you see output with the last line reading `❌ Failed to extract the rosbags!
 
 ```
 Extracting rosbags
-1.68GiB 0:00:36 [46.7MiB/s] [========================>] 100%            
+tar: rosbags/kitti/kitti_0.mcap: Cannot write: Input/output error==========>  ]  91% ETA 0:00:08
+1.68GiB 0:01:47 [16.1MiB/s] [================================================>] 100%
+tar: rosbags/kitti/kitti_0.mcap: Cannot close: Input/output error
+tar: Exiting with failure status due to previous errors
 Verifying checksums
 ./real_robot/metadata.yaml: OK
-./real_robot/real_robot_0.mcap: FAILED
-./kitti/kitti_0.mcap: OK
-./kitti/metadata.yaml: FAILED
-md5sum: WARNING: 2 computed checksums did NOT match
+./real_robot/real_robot_0.mcap: OK
+./kitti/kitti_0.mcap: FAILED
+./kitti/metadata.yaml: OK
+md5sum: WARNING: 1 computed checksum did NOT match
 ❌ Failed to extract the rosbags! ❌
 ```
 
