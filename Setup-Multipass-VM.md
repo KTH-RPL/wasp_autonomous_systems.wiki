@@ -100,7 +100,7 @@ where `<destination>` is a directory where you want the files to be placed.
 During the setup of the VM a lot of packages were installed. To ensure all of them work as expect, it is recommended to restart the VM. You can do this by running the command:
 
 ```sh
-multipass exec wasp -- sudo reboot
+multipass restart wasp
 ```
 
 When it has booted up again (should only take 10-20 seconds), you can run:
@@ -153,7 +153,7 @@ make sure to keep the quotes (i.e., the '"' characters), as otherwise you will h
 
 # Extract Rosbags to Shared Directory
 
-During the setup of the VM, the rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them. We have supplied a script that will extract the files and verify them using checksums. To run it:
+During the setup of the VM, rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them. We have supplied a script that will extract the files and verify them using checksums. To run it:
 
 ```sh
 multipass exec wasp -- /home/ubuntu/extract_rosbags.bash
@@ -174,7 +174,14 @@ Verifying checksums
 
 The last line should hence read `✅ Completed extraction of rosbags! ✅`.
 
-If you look in your shared directory you should now find a directory named `rosbags` with two directories inside, `kitti` and `real_robot`.
+If you look in your shared directory (on the host OS and in the guest VM) you should now find a directory named `rosbags` with two directories inside, `kitti` and `real_robot`.
+
+## ❌ Extraction Failed ❌
+
+If you see the output:
+
+```
+```
 
 # Enable SSH
 
