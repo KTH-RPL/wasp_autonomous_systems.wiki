@@ -97,7 +97,17 @@ where `<destination>` is a directory where you want the files to be placed.
 
 # Restart the VM
 
-During the setup of the VM a lot of packages were installed. To ensure all of them work as expect, it is recommended to restart the VM. You can do this by running the command:
+During the setup of the VM a lot of packages were installed. To ensure all of them work as expect, it is recommended to restart the VM. 
+
+To check if a restart is required, run the command:
+
+```sh
+multipass exec wasp -- sudo DEBIAN_FRONTEND=readline needrestart -r l -q -m u -v
+```
+
+The output of the command will tell you if a restart is required and for what reason. Regardless what the output is, we recommend that you restart the VM.
+
+You can restart the VM by running the command:
 
 ```sh
 multipass restart wasp
@@ -121,7 +131,7 @@ If you instead see:
 exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
 ```
 
-then it is still rebooting, so you need to wait a little longer.
+then it is still restarting, so you need to wait a little longer.
 
 You can check the status of the VM by running:
 
@@ -129,7 +139,7 @@ You can check the status of the VM by running:
 multipass info wasp
 ```
 
-it will say `Restarting` while rebooting.
+it will say `Restarting` while restarting.
 
 # Create and Mount Shared Directory
 
@@ -146,10 +156,50 @@ Please read and be aware of the [security considerations of mounts](https://docu
 Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
 
 ```sh
-multipass mount --type classic "<SHARED_DIR>" wasp:"/home/ubuntu/shared"
+multipass mount --type classic "<SHARED_DIR>" wasp:/home/ubuntu/shared
 ```
 
-make sure to keep the quotes (i.e., the '"' characters), as otherwise you will have problems if your path contains whitespace.
+make sure to keep the quotes (i.e., the '"' characters) if your path contains whitespace(s).
+
+## Verify Shared Directory
+
+Run the command:
+
+```sh
+multipass info wasp
+```
+
+and make sure you see the mounted shared directory after `Mounts:`. It can look something like this:
+
+### Linux
+
+```
+Name:           wasp
+State:          Running
+Snapshots:      0
+IPv4:           10.219.89.116
+Release:        Ubuntu 24.04.3 LTS
+Image hash:     834af9cd766d (Ubuntu 24.04 LTS)
+CPU(s):         4
+Load:           0.00 0.00 0.03
+Disk usage:     8.7GiB out of 11.5GiB
+Memory usage:   566.6MiB out of 3.8GiB
+Mounts:         /home/dduberg/wasp_shared => /home/ubuntu/shared
+                    UID map: 1000:default
+                    GID map: 1000:default
+```
+
+### macOS
+
+```
+
+```
+
+### Windows
+
+```
+
+```
 
 # Extract Rosbags to Shared Directory
 
@@ -176,11 +226,37 @@ The last line should hence read `✅ Completed extraction of rosbags! ✅`.
 
 If you look in your shared directory (on the host OS and in the guest VM) you should now find a directory named `rosbags` with two directories inside, `kitti` and `real_robot`.
 
-## ❌ Extraction Failed ❌
+## ❌ Extraction Failed 1 ❌
 
 If you see the output:
 
 ```
+┏━━━━━━━━━━━━━━━━━  PLEASE NOTE ━━━━━━━━━━━━━━━━━┓
+┃                                                ┃
+┃         Cannot find shared directory.          ┃
+┃         Please mount shared directory.         ┃
+┃                                                ┃
+┃         Link to Wiki for instructions          ┃
+┃                                                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+```
+
+it means that it cannot find the shared directory that you (should have) mounted earlier. Please redo the [Create and Mount Shared Directory](Setup-Multipass-VM#create-and-mount-shared-directory) step and make sure to follow the instructions closely. After that, try extracting the rosbags again.
+
+## ❌ Extraction Failed 2 ❌
+
+If you see output with the last line reading `❌ Failed to extract the rosbags! ❌`, then retry the extraction. If it still fails after three tries, contact a course responsible with the full output of the command, which can look something like:
+
+```
+Extracting rosbags
+1.68GiB 0:00:36 [46.7MiB/s] [========================>] 100%            
+Verifying checksums
+./real_robot/metadata.yaml: OK
+./real_robot/real_robot_0.mcap: FAILED
+./kitti/kitti_0.mcap: OK
+./kitti/metadata.yaml: FAILED
+md5sum: WARNING: 2 computed checksums did NOT match
+❌ Failed to extract the rosbags! ❌
 ```
 
 # Enable SSH
