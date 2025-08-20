@@ -73,13 +73,27 @@ Verified downloaded rosbags:          PASS ✅ [3 s]
 
 i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish; however, if you still see `WAIT ⚠️` after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, then something failed during the setup which caused it to not attempt to do all the steps. If you see `FAIL ❌`, then that means the step failed.
 
+## ❌ VM Setup Failed ❌
+
 The easiest solution if you see `FAIL ❌` or `WAIT ⚠️` even after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, is to retry the process. You can do so by first deleting the VM:
 
 ```sh
 multipass delete wasp --purge
 ```
 
-and then redo the instructions from the start of this page.
+and then redo the instructions from the start of this page. If it still fails after you have tried three times, please contact a course responsible. Include the output of the command:
+
+```sh
+multipass exec wasp -- cat setup.log
+```
+
+and the two Cloud-init log files (`cloud-init.log` and `cloud-init-output.log`) stored inside the VM. You can transfer them from the VM to your host OS by running the command:
+
+```sh
+multipass transfer wasp:/var/log/cloud-init.log wasp:/var/log/cloud-init-output.log <destination>
+```
+
+where `<destination>` is a directory where you want the files to be placed.
 
 # Restart the VM
 
