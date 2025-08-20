@@ -221,7 +221,7 @@ Mounts:         C:\Users\Daniel Duberg\wasp_shared => /home/ubuntu/shared
 
 # Extract Rosbags to Shared Directory
 
-During the setup of the VM, rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them. We have supplied a script that will extract the files and verify them using checksums. To run it:
+During the setup of the VM, rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them to the shared directory (this requires around `4.5 GB` of disk space on the host). We have supplied a script that will extract the files and verify them using checksums. To run it:
 
 ```sh
 multipass exec wasp -- /home/ubuntu/extract_rosbags.bash
