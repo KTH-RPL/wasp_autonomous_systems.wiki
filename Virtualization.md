@@ -135,4 +135,4 @@ Could only find information saying it should be enabled. Please let us know if t
 
 Please see [Microsoft's instructions](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1) for how to enable virtualization.
 
-You will most likely also need to enable Hyper-V; you can do so by following [Microsoft's guide for enabling Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows).
+You will also need to enable Hyper-V; you can do so by following [Microsoft's guide for enabling Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?tabs=powershell&pivots=windows).
