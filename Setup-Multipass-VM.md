@@ -263,7 +263,7 @@ it means that it cannot find the shared directory that you (should have) mounted
 
 ## ❌ Extraction Failed 2 ❌
 
-If you see output with the last line reading `❌ Failed to extract the rosbags! ❌`, then retry the extraction. If it still fails after three tries, contact a course responsible with the full output of the command, which can look something like:
+If you see output with the last line reading `❌ Failed to extract the rosbags! ❌`, for example:
 
 ```
 Extracting rosbags
@@ -279,6 +279,8 @@ Verifying checksums
 md5sum: WARNING: 1 computed checksum did NOT match
 ❌ Failed to extract the rosbags! ❌
 ```
+
+then retry the extraction. If it still fails after three tries, contact a course responsible with the output of the command.
 
 # Enable SSH
 
