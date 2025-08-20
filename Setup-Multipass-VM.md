@@ -14,7 +14,7 @@ It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
 ## ⚠️ Timeout Error ⚠️
 
-If you get a launch failed message as:
+If you get a launch failed message, such as:
 
 ```
 launch failed: The following errors occurred:
