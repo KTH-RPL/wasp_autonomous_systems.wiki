@@ -21,7 +21,7 @@ launch failed: The following errors occurred:
 timed out waiting for initialization to complete
 ```
 
-you do not have to worry. This is caused by a shortcoming of how Multipass and Cloud-init can interact. The setup is still ongoing, and you can run the Cloud-init command to wait for it to finish:
+you do not have to worry. This is caused by a shortcoming of how Multipass and Cloud-init can interact. It means that Multipass is done with its part, but the Cloud-init setup is still ongoing. You can run the Cloud-init command inside the `wasp` VM to wait for it to finish:
 
 ```sh
 multipass exec wasp -- cloud-init status --wait
