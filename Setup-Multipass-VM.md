@@ -204,7 +204,19 @@ Mounts:         /Users/dduberg/wasp_shared => /home/ubuntu/shared
 ### Windows
 
 ```
-
+Name:           wasp
+State:          Running
+Snapshots:      0
+IPv4:           172.29.34.222
+Release:        Ubuntu 24.04.3 LTS
+Image hash:     834af9cd766d (Ubuntu 24.04 LTS)
+CPU(s):         4
+Load:           0.30 0.15 0.05
+Disk usage:     8.7GiB out of 11.5GiB
+Memory usage:   464.5MiB out of 3.8GiB
+Mounts:         C:\Users\Daniel Duberg\wasp_shared => /home/ubuntu/shared
+                    UID map: -2:default
+                    GID map: -2:default
 ```
 
 # Extract Rosbags to Shared Directory
