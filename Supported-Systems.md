@@ -3,3 +3,5 @@ Based on the software needed and their system requirements: [Multipass](https://
 - Linux: Only x86-64 systems. Ubuntu 22.04 or 24.04 recommended.
 - Mac: Both x86-64 and AArch64 systems. macOS 13 and above.
 - Windows: Only x86-64 systems. Windows 10 and 11.
+
+When you have made sure that your system is supported you can continue to the [next step about virtualization](Virtualization) 
