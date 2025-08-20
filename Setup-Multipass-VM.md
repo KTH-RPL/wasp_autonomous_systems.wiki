@@ -71,7 +71,15 @@ Downloaded rosbags:                   PASS ✅ [0 s]
 Verified downloaded rosbags:          PASS ✅ [3 s]
 ```
 
-i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish. If you see `FAIL ❌`, then something has gone wrong.
+i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish; however, if you still see `WAIT ⚠️` after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, then something failed during the setup which caused it to not attempt to do all the steps. If you see `FAIL ❌`, then that means the step failed.
+
+The easiest solution if you see `FAIL ❌` or `WAIT ⚠️` even after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, is to retry the process. You can do so by first deleting the VM:
+
+```sh
+multipass delete wasp --purge
+```
+
+and then redo the instructions from the start of this page.
 
 # Restart the VM
 
