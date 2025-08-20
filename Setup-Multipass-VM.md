@@ -267,8 +267,8 @@ If you see output with the last line reading `❌ Failed to extract the rosbags!
 
 ```
 Extracting rosbags
-tar: rosbags/kitti/kitti_0.mcap: Cannot write: Input/output error==========>  ]  91% ETA 0:00:08
-1.68GiB 0:01:47 [16.1MiB/s] [================================================>] 100%
+tar: rosbags/kitti/kitti_0.mcap: Cannot write: Input/output error===>    ]  91% ETA 0:00:08
+1.68GiB 0:01:50 [15.6MiB/s] [===========================================>] 100%
 tar: rosbags/kitti/kitti_0.mcap: Cannot close: Input/output error
 tar: Exiting with failure status due to previous errors
 Verifying checksums
