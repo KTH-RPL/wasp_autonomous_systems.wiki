@@ -53,7 +53,7 @@ If you see `status: done` at the end, then everything is good. Next, you should 
 multipass exec wasp -- cat setup.log
 ```
 
-if the output is:
+if the output is (disregarding the time furthest to the right on each line):
 
 ```
 Created ~/.config directory:          PASS ✅ [0 s]
