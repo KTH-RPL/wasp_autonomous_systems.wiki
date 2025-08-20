@@ -22,6 +22,10 @@ curl -L -O https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-
 sudo apt install ./foxglove-studio-latest-linux-amd64.deb
 ```
 
+## Setup VM
+
+Follow the instructions on the [Setup Multipass VM](Setup-Multipass-VM) for instructions how to set up the VM.
+
 # macOS
 
 ## Install Multipass
@@ -40,6 +44,10 @@ open webots-R2025a.dmg
 
 1. [Download Foxglove](https://get.foxglove.dev/desktop/latest/foxglove-latest-mac-universal.dmg).
 2. Double click to install.
+
+## Setup VM
+
+Follow the instructions on the [Setup Multipass VM](Setup-Multipass-VM) for instructions how to set up the VM.
 
 # Windows 10 and 11
 
@@ -68,6 +76,10 @@ and follow the guided procedure.
 1. [Download Foxglove](https://get.foxglove.dev/desktop/latest/foxglove-latest-win.exe).
 2. Double click to install.
 
+## Setup VM
+
+Follow the instructions on the [Setup Multipass VM](Setup-Multipass-VM) for instructions how to set up the VM.
+
 # Official Instructions
 
 [Installation instructions for Multipass](https://documentation.ubuntu.com/multipass/en/latest/how-to-guides/install-multipass/).
@@ -75,3 +87,7 @@ and follow the guided procedure.
 [Installation instructions for Webots](https://cyberbotics.com/doc/guide/installing-webots).
 
 [Installation instructions for Foxglove](https://foxglove.dev/download).
+
+## Setup VM
+
+Follow the instructions on the [Setup Multipass VM](Setup-Multipass-VM) for instructions how to set up the VM.
