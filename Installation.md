@@ -22,7 +22,7 @@ curl -L -O https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-
 sudo apt install ./foxglove-studio-latest-linux-amd64.deb
 ```
 
-# Mac
+# macOS
 
 ## Install Multipass:
 
