@@ -5,7 +5,7 @@
   * [Enable Virtualization](Virtualization#enable-virtualization)
 * [Installation](Installation)
   * [Ubuntu](Installation#ubuntu-2204-and-2404)
-  * [Mac](Installation#mac)
+  * [macOS](Installation#macos)
   * [Windows](Installation#windows-10-and-11)
   * [Official Instructions](Installation#official-instructions)
 * [Setup Multipass VM](Setup-Multipass-VM)
