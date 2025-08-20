@@ -113,19 +113,13 @@ You can restart the VM by running the command:
 multipass restart wasp
 ```
 
-When it has booted up again (should only take 10-20 seconds), you can run:
+When it has booted up again (should only take 10-20 seconds), you can run (again):
 
 ```sh
-multipass exec wasp -- cloud-init status
+multipass exec wasp -- sudo DEBIAN_FRONTEND=readline needrestart -r l -q -m u -v
 ```
 
-If everything is as it should, you should see the output:
-
-```sh
-status: done
-```
-
-If you instead see:
+If everything is as it should, you should see no output. If you instead see:
 
 ```sh
 exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
