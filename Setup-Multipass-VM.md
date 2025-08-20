@@ -248,7 +248,7 @@ If you see the output:
 ┃         Cannot find shared directory.          ┃
 ┃         Please mount shared directory.         ┃
 ┃                                                ┃
-┃         [Link to Wiki for instructions](https://github.com/KTH-RPL/wasp_autonomous_systems/wiki/Setup-Multipass-VM#create-and-mount-shared-directory)          ┃
+┃         Link to Wiki for instructions          ┃
 ┃                                                ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ```
