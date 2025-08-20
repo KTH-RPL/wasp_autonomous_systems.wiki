@@ -12,13 +12,13 @@ Run the command:
 lscpu | grep "Virtualization"
 ```
 
-If you see output similar such as:
+If you see output such as:
 
 ```sh
 Virtualization: AMD-V
 ```
 
-on AMD platform or
+on AMD platform or:
 
 ```sh
 Virtualization: VT-x
