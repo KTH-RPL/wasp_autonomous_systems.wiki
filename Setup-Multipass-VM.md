@@ -231,12 +231,19 @@ The output should be something like:
 
 ```
 Extracting rosbags
-1.68GiB 0:00:36 [46.7MiB/s] [========================>] 100%            
+1.69GiB 0:00:35 [48.0MiB/s] [================================>] 100%            
 Verifying checksums
 ./real_robot/metadata.yaml: OK
 ./real_robot/real_robot_0.mcap: OK
-./kitti/kitti_0.mcap: OK
+./real_robot/real_robot_1.mcap: OK
+./real_robot/real_robot_2.mcap: OK
+./real_robot/real_robot_3.mcap: OK
 ./kitti/metadata.yaml: OK
+./kitti/kitti_0.mcap: OK
+./kitti/kitti_1.mcap: OK
+./kitti/kitti_2.mcap: OK
+./kitti/kitti_3.mcap: OK
+./kitti/kitti_4.mcap: OK
 ✅ Successfully extracted the rosbags! ✅
 ```
 
