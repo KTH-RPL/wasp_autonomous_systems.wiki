@@ -97,7 +97,7 @@ where `<destination>` is a directory where you want the files to be placed.
 
 # Restart the VM
 
-During the setup of the VM a lot of packages was installed. To ensure all of them work as expect it is recommended to restart the VM. You can do this by running the command:
+During the setup of the VM a lot of packages were installed. To ensure all of them work as expect, it is recommended to restart the VM. You can do this by running the command:
 
 ```sh
 multipass exec wasp -- sudo reboot
