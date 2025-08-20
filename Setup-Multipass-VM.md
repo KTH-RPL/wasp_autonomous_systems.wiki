@@ -93,7 +93,13 @@ and the two Cloud-init log files (`cloud-init.log` and `cloud-init-output.log`) 
 multipass transfer wasp:/var/log/cloud-init.log wasp:/var/log/cloud-init-output.log <destination>
 ```
 
-where `<destination>` is a directory where you want the files to be placed.
+where `<destination>` is a directory where you want the files to be placed. So for example, if you want to place it in the folder where you terminal is currently open, you write:
+
+```sh
+multipass transfer wasp:/var/log/cloud-init.log wasp:/var/log/cloud-init-output.log .
+```
+
+where `.` means current directory.
 
 # Restart the VM
 
