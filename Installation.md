@@ -57,7 +57,7 @@ We recommend using the [Windows Terminal that can be installed from the Microsof
 Run the commands in a terminal:
 
 ```sh
-curl -L -O https://github.com/cyberbotics/webots/releases/download/R2025a/webots-R2025a_setup.exe
+curl.exe -L -O https://github.com/cyberbotics/webots/releases/download/R2025a/webots-R2025a_setup.exe
 start webots-R2025a_setup.exe
 ```
 
