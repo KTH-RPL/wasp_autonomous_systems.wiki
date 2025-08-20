@@ -281,8 +281,15 @@ tar: Exiting with failure status due to previous errors
 Verifying checksums
 ./real_robot/metadata.yaml: OK
 ./real_robot/real_robot_0.mcap: OK
-./kitti/kitti_0.mcap: FAILED
+./real_robot/real_robot_1.mcap: OK
+./real_robot/real_robot_2.mcap: OK
+./real_robot/real_robot_3.mcap: OK
 ./kitti/metadata.yaml: OK
+./kitti/kitti_0.mcap: FAILED
+./kitti/kitti_1.mcap: OK
+./kitti/kitti_2.mcap: OK
+./kitti/kitti_3.mcap: OK
+./kitti/kitti_4.mcap: OK
 md5sum: WARNING: 1 computed checksum did NOT match
 ❌ Failed to extract the rosbags! ❌
 ```
