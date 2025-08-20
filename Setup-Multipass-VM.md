@@ -192,7 +192,19 @@ Mounts:         /home/dduberg/wasp_shared => /home/ubuntu/shared
 ### macOS
 
 ```
-
+Name:           wasp
+State:          Running
+Snapshots:      0
+IPv4:           192.168.65.76
+Release:        Ubuntu 24.04.3 LTS
+Image hash:     6177a7958f01 (Ubuntu 24.04 LTS)
+CPU(s):         4
+Load:           0.01 0.02 0.00
+Disk usage:     6.4GiB out of 9.6GiB
+Memory usage:   447.3MiB out of 3.8GiB
+Mounts:         /Users/dduberg/wasp_shared => /home/ubuntu/shared
+                    UID map: 501:default
+                    GID map: 20:default
 ```
 
 ### Windows
