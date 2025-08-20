@@ -92,7 +92,7 @@ If virtualization is not enabled on your computer, please follow the instruction
 
 ## Linux
 
-It differs depending on your computer. Below we link to some of the most popular brands instructions.
+It differs depending on your computer. Below we link to some of the most popular brands's instructions.
 
 ### Acer
 
