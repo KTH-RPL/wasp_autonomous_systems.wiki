@@ -57,18 +57,18 @@ if the output is (disregarding the time furthest to the right on each line):
 
 ```
 Created ~/.config directory:          PASS ✅ [0 s]
-Cloning course repository:            PASS ✅ [27 s]
-Created Python virtual environment:   PASS ✅ [2 s]
+Cloning course repository:            PASS ✅ [24.26 s]
+Created Python virtual environment:   PASS ✅ [2.53 s]
 Activated Python virtual environment: PASS ✅ [0 s]
-Installed PIP packages:               PASS ✅ [67 s]
-Downloaded and exported YOLO models:  PASS ✅ [39 s]
-Built ROS workspace:                  PASS ✅ [93 s]
+Installed PIP packages:               PASS ✅ [70.44 s]
+Downloaded and exported YOLO models:  PASS ✅ [39.40 s]
+Built ROS workspace:                  PASS ✅ [112.79 s]
 Installed course Assignment 1:        PASS ✅ [0 s]
 Installed course Assignment 2:        PASS ✅ [0 s]
 Installed course Assignment 3:        PASS ✅ [0 s]
 Installed course Assignment 4:        PASS ✅ [0 s]
 Downloaded rosbags:                   PASS ✅ [0 s]
-Verified downloaded rosbags:          PASS ✅ [3 s]
+Verified downloaded rosbags:          PASS ✅ [2.73 s]
 ```
 
 i.e., all steps have `PASS ✅`, then everything is as it should and you can continue. If something says `WAIT ⚠️`, you need to wait for it to finish; however, if you still see `WAIT ⚠️` after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, then something failed during the setup which caused it to not attempt to do all the steps. If you see `FAIL ❌`, then that means the step failed.
