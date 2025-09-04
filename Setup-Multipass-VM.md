@@ -17,7 +17,7 @@ It is possible to change number of CPU(s), memory, and disk afterwards as well.
 Delete the one you created above:
 
 ```sh
-multipass delete wasp --purge
+multipass delete --purge wasp
 ```
 
 Install "manually" using the commands:
@@ -93,7 +93,7 @@ i.e., all steps have `PASS ✅`, then everything is as it should and you can con
 The easiest solution if you see `FAIL ❌` or `WAIT ⚠️` even after running the command `multipass exec wasp -- cloud-init status` and it returns `status: done`, is to retry the process. You can do so by first deleting the VM:
 
 ```sh
-multipass delete wasp --purge
+multipass delete --purge wasp
 ```
 
 and then redo the instructions from the start of this page. If it still fails after you have tried three times, please contact a course responsible. Include the output of the command:
