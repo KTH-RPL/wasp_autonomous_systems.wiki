@@ -145,7 +145,7 @@ it will say `Restarting` while restarting.
 
 For some of the communication between the host (your OS) and the guest (the VM) a shared directory is needed. The shared directory will be accessable from both the host (your OS) and the guest (the VM). We will use this directory for Webots communication and to share a couple of [Rosbags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html).
 
-To do this, you first need to enable the Multipass `mount` command (on Linux and macOS it is enabled by default and on Windows it is disabled by default).
+To do this, you first need to enable the Multipass `mount` command (on Linux and macOS it is enabled by default and on Windows it is disabled by default):
 
 ```sh
 multipass set local.privileged-mounts=Yes
@@ -153,7 +153,7 @@ multipass set local.privileged-mounts=Yes
 
 Please read and be aware of the [security considerations of mounts](https://documentation.ubuntu.com/multipass/en/latest/explanation/mount/).
 
-Once `mount` is enabled, create a directory somewhere on your computer that will be the shared directory. We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the absolute path to the directory that you just created:
+Once `mount` is enabled, create a directory in your **home directory** that will be the shared directory (we experienced problems with the mount if the shared directory was not directly in our home directory). We will refer to this directory (the absolute path to it) as `<SHARED_DIR>`. Second, run the following command to mount the shared directory and make sure to change the `<SHARED_DIR>` with the path to the directory that you just created:
 
 ```sh
 multipass mount --type classic "<SHARED_DIR>" wasp:/home/ubuntu/shared
