@@ -134,7 +134,7 @@ If everything is as it should, you should see no output. If you instead see:
 exec failed: ssh connection failed: 'Socket error: Connection reset by peer'
 ```
 
-then it is still restarting, so you need to wait a little longer.
+then it is still starting, so you need to wait a little longer.
 
 You can check the status of the VM by running:
 
@@ -142,7 +142,7 @@ You can check the status of the VM by running:
 multipass info wasp
 ```
 
-it will say `Restarting` while restarting. When it has restarted you will get something like this.
+it will say `Starting` while restarting. When it has restarted you will get something like this.
 
 ```
 Name:           wasp
