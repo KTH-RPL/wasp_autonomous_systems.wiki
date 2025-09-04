@@ -30,7 +30,7 @@ Follow the instructions on the [Setup Multipass VM](Setup-Multipass-VM) for inst
 
 ## Install Multipass
 
-1. [Download the Multipass installer](https://canonical.com/multipass/download/macos).
+1. [Download the Multipass installer](https://github.com/canonical/multipass/releases/download/v1.15.1/multipass-1.15.1+mac-Darwin.pkg).
 2. Run the downloaded installer and follow the guided procedure.
 
 ## Install Webots **R2025a**
