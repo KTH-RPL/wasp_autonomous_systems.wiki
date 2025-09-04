@@ -225,6 +225,31 @@ Mounts:         C:\Users\Daniel Duberg\wasp_shared => /home/ubuntu/shared
                     GID map: -2:default
 ```
 
+## Restart the VM
+
+To ensure the mount is working correctly you should restart the VM by running:
+
+```sh
+multipass restart wasp
+```
+
+### ⚠️ Error When Restarting Multipass ⚠️
+
+If you get the error:
+
+```
+Removing mount "/home/ubuntu/shared" from 'wasp': ssh connection failed: 'Socket error: Connection reset by peer'
+```
+
+The cause of this is most likely that the shared directory is not directly in your home directory. Unmount the shared directory and remove the shared directory from the VM, by running the commands:
+
+```sh
+multipass unmount wasp
+multipass exec wasp -- rm -r shared
+```
+
+and then redo this part with a directory directly inside your home directory.
+
 # Extract Rosbags to Shared Directory
 
 During the setup of the VM, rosbags were downloaded in compressed form in the background. To be able to use them in the assignments, you need to extract them to the shared directory (this requires around `4.5 GB` of disk space on the host). We have supplied a script that will extract the files and verify them using checksums. To run it:
