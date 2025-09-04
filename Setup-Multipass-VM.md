@@ -113,7 +113,7 @@ multipass exec wasp -- sudo DEBIAN_FRONTEND=readline needrestart -r l -q -m u -v
 
 The output of the command will tell you if a restart is required and for what reason. Regardless what the output is, we recommend that you restart the VM.
 
-You can restart the VM by running the command (we have had problems using `multipass restart wasp` with our mounts (which you will create later) so we recommend you **not** to use it, and instead use the command below):
+You can restart the VM by running the commands:
 
 ```sh
 multipass stop wasp
