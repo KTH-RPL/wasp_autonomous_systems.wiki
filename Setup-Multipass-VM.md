@@ -12,6 +12,13 @@ This will create a VM using Ubuntu 24.04 as base, with name _wasp_, 4 CPUs, 4 GB
 
 It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
+## Alternative if the Above Does not Work
+
+```sh
+multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 12G --timeout 1800
+multipass exec wasp -- bash -c "curl -L https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/setup.bash | bash"
+```
+
 ## ⚠️ Timeout Error ⚠️
 
 If you get a launch failed message, such as:
