@@ -14,6 +14,14 @@ It is possible to change number of CPU(s), memory, and disk afterwards as well.
 
 ## Alternative if the Above Does not Work
 
+Delete the one you created above:
+
+```sh
+multipass delete wasp --purge
+```
+
+Install "manually" using the commands:
+
 ```sh
 multipass launch 24.04 --name wasp --cpus 4 --memory 4G --disk 12G --timeout 1800
 multipass exec wasp -- bash -c "curl -L https://raw.githubusercontent.com/KTH-RPL/wasp_autonomous_systems/ht25/setup.bash | bash"
