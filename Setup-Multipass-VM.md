@@ -116,8 +116,11 @@ The output of the command will tell you if a restart is required and for what re
 You can restart the VM by running the command (we have had problems using `multipass restart wasp` with our mounts (which you will create later) so we recommend you **not** to use it, and instead use the command below):
 
 ```sh
-multipass exec wasp -- sudo reboot
+multipass stop wasp
+multipass start wasp
 ```
+
+Do **not** use the `multipass restart wasp` command as it can cause problems on at least macOS (see: https://github.com/canonical/multipass/issues/3642).
 
 When it has booted up again (should only take 10-20 seconds), you can run (again):
 
@@ -230,7 +233,8 @@ Mounts:         C:\Users\Daniel Duberg\wasp_shared => /home/ubuntu/shared
 To ensure the mount is working correctly you should restart the VM by running:
 
 ```sh
-multipass exec wasp -- sudo reboot
+multipass stop wasp
+multipass start wasp
 ```
 
 ### ⚠️ Error When Restarting Multipass ⚠️
