@@ -180,6 +180,14 @@ multipass mount --type classic "<SHARED_DIR>" wasp:/home/ubuntu/shared
 
 make sure to keep the quotes (i.e., the '"' characters) if your path contains whitespace(s).
 
+An example could be to do 
+
+```sh
+cd ~
+mkdir wasp_shared
+multipass mount --type classic "wasp_shared" wasp:/home/ubuntu/shared
+```
+
 ## Verify Shared Directory
 
 Run the command:
