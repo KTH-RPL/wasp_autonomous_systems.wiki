@@ -142,7 +142,21 @@ You can check the status of the VM by running:
 multipass info wasp
 ```
 
-it will say `Restarting` while restarting.
+it will say `Restarting` while restarting. When it has restarted you will get something like this.
+
+```
+Name:           wasp
+State:          Running
+Snapshots:      0
+IPv4:           192.168.64.5
+Release:        Ubuntu 24.04.3 LTS
+Image hash:     834af9cd766d (Ubuntu 24.04 LTS)
+CPU(s):         4
+Load:           0.37 0.11 0.04
+Disk usage:     8.8GiB out of 11.5GiB
+Memory usage:   402.7MiB out of 3.8GiB
+Mounts:         --
+```
 
 # Create and Mount Shared Directory
 
