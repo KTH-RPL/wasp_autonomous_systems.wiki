@@ -15,12 +15,34 @@ curl -L -O https://github.com/cyberbotics/webots/releases/download/R2025a/webots
 sudo apt install ./webots_2025a_amd64.deb
 ```
 
+Do not worry if you see the message:
+
+```
+N: Download is performed unsandboxed as root file 
+'<SOMETHING>/webots_2025a_amd64.deb' couldn't be 
+accessed by user '_apt'. - pkgAcquire::Run
+(13: Permission denied)
+```
+
+that is expected.
+
 ## Install Foxglove
 
 ```sh
 curl -L -O https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-amd64.deb
 sudo apt install ./foxglove-studio-latest-linux-amd64.deb
 ```
+
+Again, do not worry if you see the message:
+
+```
+N: Download is performed unsandboxed as root file
+'<SOMETHING>/foxglove-studio-latest-linux-amd64.deb'
+couldn't be accessed by user '_apt'. - pkgAcquire::Run
+(13: Permission denied)
+```
+
+that is expected.
 
 ## Setup VM
 
